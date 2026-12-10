@@ -18,6 +18,7 @@
 % fontset=fandol 用 ctex 自带的开源方正字体，Overleaf 与本机都有，不依赖系统字体。
 \usepackage[UTF8,fontset=fandol,scheme=plain]{ctex}
 \usepackage{cvstyle}
+\renewcommand{\cvhomepage}{https://netsyscode.github.io/netsyslab/index.zh.html}
 
 \setcounter{secnumdepth}{0}
 \linespread{1.10}
@@ -28,8 +29,7 @@
 \begin{center}
   {\Huge\bfseries\color{accent} 张\ 晗}\quad{\LARGE\bfseries\color{accent} Han Zhang}\\[5pt]
   {\large 副教授}\\[3pt]
-  清华大学\ 网络科学与网络空间研究院\\
-  中国\ 北京\\[5pt]
+  清华大学\ 网络科学与网络空间研究院，北京\\[5pt]
   \small
   \href{mailto:zhhan@tsinghua.edu.cn}{zhhan@tsinghua.edu.cn}\ \textbullet\
   \href{https://netsyscode.github.io/netsyslab/}{netsyscode.github.io/netsyslab}\ \textbullet\
@@ -41,44 +41,68 @@
 % ------------------------------------------------------------- 研究概述
 \section*{研究概述}
 \noindent
-本人的研究面向\textbf{AI / 网络基础设施}，构建\textbf{测量、资源调度、智能运维与安全防护}技术，
-覆盖互联网（BGP、RPKI、DNS、Web PKI）、运营商骨干网与城域网、
-\textbf{FITI / CERNET / CERNET2} 国家级试验设施以及智算中心。研究聚焦国家战略需求、
-注重产学研深度融合，分为三个方向，服务于同一个目标——
-\emph{让 AI / 网络基础设施看得清、调得优、管得好、守得住}：
-
-\begin{enumerate}[leftmargin=1.8em,label=\textbf{\arabic*.}]
-  \item \textbf{AI / 网络基础设施测量。}以线速、零应用改造的方式让生产基础设施可观测：
-  基于 eBPF 的零代码分布式追踪（SIGCOMM'23、SIGCOMM'25、ICSE'26）；
-  SRv6 探测与时延瓶颈诊断（ICNP'25、ToN'26）；可编程交换机上的流测量（TPDS'22）；
-  以及面向 Looking Glass 服务、AS 商业关系与域间路由的互联网级测量（WWW'26、ToN'25、ICNP'26）。
-  \item \textbf{AI / 网络基础设施资源调度。}把测量结果转化为高效、抗故障的带宽与算力调度：
-  基于混合链路保护的可靠性路由（IPCCC'14、ICC'15、JCN'20），已应用于中国电信城域网；
-  具备可用性保障的跨数据中心广域网流量工程（CoNEXT'21、ToN'22）；FITI 试验设施资源调度与试验服务；
-  集中式网络效用最大化（ICNP'22、ToN'25）；路由代数（INFOCOM'25）；
-  可编程交换机上的网内加速（INFOCOM'24、TPDS'22）；面向网络功能的 FaaS 平台（TPDS'23）；
-  服务功能链部署与调度（TPDS'26）；以及面向企业云的即插即用网络管理（NSDI'27）。
-  \item \textbf{AI / 网络基础设施智能运维与安全防护。}在配置错误、故障与攻击扩散之前验证、诊断并阻断：
-  运营商规模的配置验证（TIFS'24、CoNEXT'25、INFOCOM'26）；
-  可编程交换机上的在线入侵检测，已在 ISP 生产环境运行（SIGCOMM'25、SIGCOMM'26）；
-  可解释、能应对正常态漂移的异常检测（CCS'21、NDSS'23）；
-  基于溯源图的 APT 检测与 Serverless 钱包耗尽攻击检测（TIFS'22、TIFS'25、CCS'22、ToN'26）；
-  以及证书、Web PKI 与路由的互联网信任基础设施态势感知（WWW'25、CCS'26）。
+本人面向\textbf{AI / 网络基础设施}构建\textbf{测量、资源调度、智能运维与安全防护}技术，
+覆盖互联网（BGP、RPKI、DNS、Web PKI）、ISP 与运营商骨干网、\textbf{FITI / CERNET / CERNET2}
+国家级试验设施，以及从智算集群到超大规模云与 Serverless 平台的智算 / 数据中心。
+研究聚焦国家战略需求、注重产学研深度融合，\textbf{三个方向}服务于同一个目标——
+\emph{让 AI / 网络基础设施看得清、调得优、管得好、守得住}。
+\begin{enumerate}[leftmargin=1.5em,label=\textbf{\arabic*.}]
+  \item \textbf{AI / 网络基础设施测量。}智算中心与网络基础设施规模大、协议多、流量高速且普遍加密，
+  「看不见、测不准、跟不上」是运维与安全的首要瓶颈。本方向构建零侵入、线速、全覆盖的
+  「应用—网络—互联网」三层测量体系：\tight
+  \begin{subpoints}
+    \item \textbf{零代码分布式追踪}：以网络为中心的追踪平面基于 eBPF 重建请求因果链，无需修改应用代码；
+    基于事务的追踪与方法级时延估计使高并发下准确率超过 95\%，较 DeepFlow 与 TraceWeaver 再提升 51\%
+    （\sysref{pub-deepflow}{DeepFlow}{SIGCOMM'23}、
+    \sysref{pub-deeptrace}{DeepTrace}{SIGCOMM'25}、
+    \sysref{pub-icse26}{FlowScope}{ICSE'26}）。\tight
+    \item \textbf{高速网络测量与 SRv6 主动探测}：在可编程交换机上线速、高精度地采集流记录；
+    以确定性 SR 探测与渐进式诊断定位 SRv6 网络时延瓶颈，探测开销降低 90\% 以上
+    （\sysref{pub-hashflow}{HashFlow}{TPDS'22}、
+    \sysref{pub-srmesh}{SRmesh}{ICNP'25}、
+    \sysref{pub-srv6}{}{ToN'26}）。\tight
+    \item \textbf{互联网级测量}：发现全球 Looking Glass 服务、新增 7{,}558 个观测点；
+    推断 AS 商业关系，错误率最高降低 2.9 倍；结合 IPv6 主动探测与运营商侧、终端侧提取，
+    构建超百亿规模的证书库（\sysref{pub-glassminer}{GlassMiner}{WWW'26}、
+    \sysref{pub-hela}{HELA}{ToN'25}）。\tight
+  \end{subpoints}
+  \item \textbf{AI / 网络基础设施资源调度。}试验设施、运营商网络与智算 / 云数据中心中的带宽、路由、
+  算力与网络功能等资源，既要用得省、又要用得稳。本方向把可靠性与可用性引入路由与调度计算，
+  覆盖从链路、广域网到算力与网络功能的各层资源：\tight
+  \begin{subpoints}
+    \item \textbf{可靠性驱动的路由与流量工程}：混合链路保护将可靠性引入路由算路，同等可靠性下设备数量降低
+    30\%；带宽可用性保障的跨数据中心流量工程使准入控制提速 30 倍、多满足 23\%--60\% 的需求；
+    建立非交换路由代数理论（\sysref{pub-conext21}{BATE}{CoNEXT'21}、
+    \sysref{pub-ton22}{TEDAT}{ToN'22}、
+    \sysref{pub-infocom25}{}{INFOCOM'25}）。\tight
+    \item \textbf{试验设施与企业云网络管理}：以试验环境描述语言与分层资源模型，支持 FITI
+    试验环境的灵活定义、批量创建与按需调度；Kuiper 为企业云网络提供即插即用管理，
+    以大语言模型生成多厂商设备配置并在运行时验证（\sysref{pub-kuiper}{Kuiper}{NSDI'27}）。\tight
+    \item \textbf{算力与网络功能调度}：时延感知的服务功能链部署与调度（成本降低 46\%--64\%）、
+    面向网络功能的 FaaS 平台（吞吐提升 10 倍以上）、集中式网络效用最大化与可编程交换机网内加速
+    （\sysref{pub-sfc}{SFCES}{TPDS'26}、
+    \sysref{pub-serpens}{Serpens}{TPDS'23}、
+    \sysref{pub-infocom24}{NetFEC}{INFOCOM'24}）。\tight
+  \end{subpoints}
+  \item \textbf{AI / 网络基础设施智能运维与安全防护。}配置错误、隐蔽故障与加密攻击是基础设施稳定运行的
+  主要威胁，且常出现在跨层、跨域、跨信任体系的交界处。本方向将形式化验证与可解释 AI 相结合：\tight
+  \begin{subpoints}
+    \item \textbf{配置验证与智能运维}：定量策略验证、覆盖网集成验证与环境约简验证，
+    使配置错误发现效率提升 10 倍以上；覆盖网验证器在全国性 FITI 网络上发现 22 处配置错误，
+    较 Batfish+ 最高提速 102 倍（\sysref{pub-tifs24}{QNV}{TIFS'24}、
+    \sysref{pub-conext25}{MEV}{CoNEXT'25}、
+    \sysref{pub-infocom26}{Bulwark}{INFOCOM'26}）。\tight
+    \item \textbf{线速、可信的智能入侵检测}：可编程交换机双平面协同检测，在 Tbps 带宽下分钟级以约 90\%
+    的准确率识别加密恶意流量；解释机制与正常态漂移自适应让深度检测模型真正可用，获 IRTF 应用网络研究奖
+    （\sysref{pub-deepshield}{DeepShield}{SIGCOMM'25}、
+    \sysref{pub-sigcomm26}{SiteGuard}{SIGCOMM'26}、
+    \sysref{pub-ccs21}{DeepAID}{CCS'21}、
+    \sysref{pub-ndss23}{OWAD}{NDSS'23}）。\tight
+    \item \textbf{互联网信任基础设施态势感知}：以证书为核心识别签发、部署与使用异常，准确率较基线提升
+    30\% 以上；构建证书、域名、IP 前缀与自治系统间的信任依赖图（\sysref{pub-acme}{ACME++}{WWW'25}、
+    \sysref{}{Parade}{CCS'26}）。\tight
+  \end{subpoints}
 \end{enumerate}
-
-% ----------------------------------------------------------- 学术计量
-\section*{学术计量}
-\metricrow{%
-  \metric{1{,}730}{引用次数}\hfill
-  \metric{17}{h 指数}\hfill
-  \metric{29}{i10 指数}\hfill
-  \metric{近 100}{论文}\hfill
-  \metric{13}{在读学生}}
-\vspace{6pt}
-
-\noindent\note{数据来源 Google Scholar，2026 年。已在 ACM SIGCOMM、USENIX NSDI、ACM CCS、NDSS、
-ACM CoNEXT、ACM WWW、ACM ICSE、IEEE INFOCOM、IEEE/ACM ToN、IEEE TIFS、IEEE TPDS
-等国际顶级会议与期刊发表论文近百篇。}
 
 % -------------------------------------------------------------- 教育背景
 \section{教育背景}
@@ -96,7 +120,7 @@ ACM CoNEXT、ACM WWW、ACM ICSE、IEEE INFOCOM、IEEE/ACM ToN、IEEE TIFS、IEEE
 
 % ---------------------------------------------------------------- 奖励
 \section{主要奖励与荣誉}
-\begin{itemize}
+\begin{itemize}[before=\keeptogether]
   \item \textbf{世界互联网大会领先科技奖}，2026。\note{国际}
   \item \textbf{Applied Networking Research Prize（ANRP）}，IRTF / Internet Society，2023。
         \note{国际}
@@ -108,155 +132,170 @@ ACM CoNEXT、ACM WWW、ACM ICSE、IEEE INFOCOM、IEEE/ACM ToN、IEEE TIFS、IEEE
 \end{itemize}
 
 % --------------------------------------------------- 代表性论文
-\section{代表性论文}
-\note{\me{加粗}为本人；\corr{} 表示通信作者。完整列表见下一节。}
-\subsection*{AI / 网络基础设施测量}
+\section[代表性论文]{代表性论文\headnote{\textbf{加粗}为本人；\textsuperscript{*}
+  表示通信作者；完整列表附于文末}}
+\leadin{已在 ACM SIGCOMM、USENIX NSDI、ACM CCS、NDSS、ACM CoNEXT、ACM WWW、ACM ICSE、
+IEEE INFOCOM、IEEE/ACM ToN、IEEE TIFS、IEEE TPDS 等国际顶级会议与期刊发表论文近百篇。
+代表性论文如下：}
 \begin{publist}
 
 \item Junxian Shen, \me{Han Zhang}\corr, Yang Xiang, Xingang Shi, Xinrui Li, Yunxi
 Shen, Zijian Zhang, Sicheng Wang, Yanhui Yang, Yu Zhou, Mingwei Xu, Jilong Wang.
 ``Network-Centric Distributed Tracing with DeepFlow: Troubleshooting Your
 Microservices in Zero Code.'' \venue{ACM SIGCOMM 2023}, pp.~420--437.
-\insight{以网络为中心的追踪平面与隐式上下文传播，完全无需修改应用代码。
-已开源并成为云原生可观测性的事实标准（CNCF Sandbox，4000+ stars，部署于数万台主机）。}
+\insight{已开源并成为云原生可观测性的事实标准，为 26 家以上企业定位了 71 个以上关键性能异常，将排障时间从数小时缩短到数分钟。}
 
 \item Yantao Geng, \me{Han Zhang}\corr, Zhiheng Wu, Yahui Li, Jilong Wang, Xia Yin.
 ``Low-Overhead Distributed Application Observation with DeepTrace: Achieving Accurate
 Tracing in Production Systems.'' \venue{ACM SIGCOMM 2025}, pp.~1056--1069.
-\insight{基于事务的无侵入追踪：利用请求内容中的 API 端点与事务字段将请求归入不同事务，
-避免误合并不同事务的追踪；高并发下准确率仍超过 95\%，已被数十家企业用于生产环境。}
-
-\item Yantao Geng, \me{Han Zhang}\corr, Zhiheng Wu, Yahui Li, Jilong Wang, Xia Yin.
-``Non-Intrusive Distributed Tracing with Method-Level Delay Estimation for
-Microservices Troubleshooting.'' \venue{ACM/IEEE ICSE 2026}, pp.~1661--1673.
-\insight{FlowScope 通过互相关分析估计请求间的方法级因果时延分布，并在多重约束下迭代重建追踪，
-追踪准确率相比 DeepFlow 与 TraceWeaver 提升 51\%。}
-
-\item Kaiyang Zhao, \me{Han Zhang}\corr, Yao Tong, Yahui Li, Xingang Shi, Zhiliang
-Wang, Xia Yin, Jianping Wu. ``SRmesh: Deterministic and Efficient Diagnosis of Latency
-Bottleneck Links in SRv6 Networks.'' \venue{IEEE ICNP 2025}, pp.~1--12.
-\insight{以确定性路径的 SR 探测、基于时延的多路径推断与渐进式诊断，定位 SRv6 网络中的
-时延瓶颈链路，探测开销最多降低 91.9\%。}
-
-\item Yunze Wei, Xingang Shi, \me{Han Zhang}\corr, Tianyu Zhang, Yahui Li, Xia Yin.
-``GlassMiner: Mining Looking Glass Services via Structure-Semantics Fusion for Web
-Observability.'' \venue{ACM WWW 2026}, pp.~7576--7587.
-\insight{融合结构与语义特征并借助大模型分类，发现 3867 个 Looking Glass 网页和 7558 个
-此前未被公开列表收录的观测点（发现量为已有方法的 1.82 倍、挖掘效率为 3.43 倍），
-并据此分析两家大型 CDN 的路由绕行。}
-
-\end{publist}
-
-\subsection*{AI / 网络基础设施资源调度}
-\begin{publist}[resume]
+\insight{已被数十家企业用于生产环境的故障诊断与资源优化。}
 
 \item Kaiyang Zhao, \me{Han Zhang}\corr, Tianpeng Zhang, Yantu Tong, Zeji Xiao,
 Xuefeng Liu, Xia Yin, Jianping Wu. ``Kuiper: Enterprise Cloud Plug-and-Play Network
 Management Platform.'' \venue{USENIX NSDI 2027}.
-\insight{面向企业云的统一智能运维控制面：在同一套遥测与验证基底上整合
-故障管理、安全事件响应与配置管理。}
-
-\item \me{Han Zhang}, Xingang Shi\corr, Xia Yin, Jilong Wang, Zhiliang Wang, Yingya
-Guo, Tian Lan. ``Boosting Bandwidth Availability over Inter-DC WAN.''
-\venue{ACM CoNEXT 2021}, pp.~297--312.
-\insight{面向跨数据中心广域网的带宽可用性流量工程：在线准入控制比最优策略快 $30\times$
-（误拒率低于 4\%），相比 FFC 与 TEAVAR 多满足 23\%--60\% 的可用性需求。}
-
-\item Yi Qiao, \me{Han Zhang}\corr, Jilong Wang. ``NetFEC: In-Network FEC Encoding
-Acceleration for Latency-Sensitive Multimedia Applications.''
-\venue{IEEE INFOCOM 2024}, pp.~2348--2357.
-\insight{将时延敏感多媒体应用的 FEC 编码整体卸载到可编程交换芯片，以 ghost packet 机制
-兼容拥塞控制、发送节奏控制与统计功能；与 WebRTC 集成后消除服务器 CPU 负担，额外开销可忽略。}
-
-\item Heng Yu, \me{Han Zhang}\corr, Junxian Shen, Yantao Geng, et al. ``Serpens: A
-High-Performance FaaS Platform for Network Functions.'' \venue{IEEE Transactions on
-Parallel and Distributed Systems}, vol.~34, no.~8, pp.~2448--2463, 2023.
-\insight{面向网络功能的高性能 FaaS 平台：可复用的 NF 运行时、本地状态访问与改进的服务链机制，
-相比在现有 FaaS 平台上运行的 NF 与服务链，吞吐提升 10 倍以上、时延降低 90\% 以上。}
-
-\item Ying Tian, Zhiliang Wang\corr, Xia Yin, Xingang Shi, Jiahai Yang, \me{Han
-Zhang}\corr. ``Centralized Network Utility Maximization with Accelerated Gradient
-Method.'' \venue{IEEE Transactions on Networking}, 2025.
-\insight{通过光滑的效用与惩罚函数，使 Nesterov 加速梯度法可用于集中式网络效用最大化，
-收敛速率达 $O(d/t^2)$，对流数量可扩展，并支持多路径上的带优先级流。}
-
-\end{publist}
-
-\subsection*{AI / 网络基础设施智能运维与安全防护}
-\begin{publist}[resume]
+\insight{已在 20 余家企业生产运行六年以上、服务数百名企业网络管理员，每次应用发布可节省数小时网络部署工作，新厂商设备的接入时间缩短至数小时。}
 
 \item \me{Han Zhang}, Xuefeng Liu, Linqiang Qian, Guyue Liu, Tianyu Zhang, Kaiyang
 Zhao, Yantu Tong, Zeji Xiao, Dongbiao He, Yahui Li, Ke Ruan, Jilong Wang, Yongqing
 Zhu, Xia Yin. ``Towards High-Performance Intrusion Detection with Robustness
 Guarantees on Programmable Switches at ISP Scale.'' \venue{ACM SIGCOMM 2026},
 pp.~1282--1298.
-\insight{部署于可编程交换机的在线入侵检测系统，保护接入 ISP 的企业园区：双平面特征提取、
-仅用良性流量训练的单类模型与在线更新机制；已在生产环境运行三年以上，
-可在数分钟内以约 90\% 的准确率检出恶意流量。}
-
-\item \me{Han Zhang}, Guyue Liu\corr, Xingang Shi, Yahui Li, Jilong Wang, Yongqing
-Zhu, Ke Ruan, Jie Liang, Xia Yin. ``Achieving High-Speed and Robust Encrypted Traffic
-Anomaly Detection with Programmable Switches.'' \venue{ACM SIGCOMM 2025},
-pp.~1254--1256.
-\insight{双平面特征提取 + 轻量单类分类模型，化解深度学习精度与交换芯片
-资源约束之间的长期矛盾；已在生产环境运行两年，发现 10 余起重大攻击事件，
-为两家 ISP 保护超过 1000 万台服务器。}
-
-\item Yunze Wei, Xingang Shi, Minghao Zhang, Zhaozhen Wang, Qiang Ma, \me{Han Zhang},
-Yahui Li, Xia Yin. ``Parade: Unified and Data-Driven Prefix-AS Semantics for BGP
-Anomaly Detection.'' \venue{ACM CCS 2026}.
-\insight{统一的数据驱动前缀—AS 语义模型，把碎片化的 BGP 观测转化为
-可用于异常检测的一致性基准事实。}
+\insight{部署于可编程交换机的在线入侵检测系统，已在生产环境中为接入 ISP 的企业园区站点提供防护三年以上。}
 
 \item Junxian Shen, \me{Han Zhang}\corr, Yantao Geng, Jiawei Li, Jilong Wang, Mingwei
 Xu. ``Gringotts: Fast and Accurate Internal Denial-of-Wallet Detection for Serverless
 Computing.'' \venue{ACM CCS 2022}, pp.~2627--2641.
-\insight{在商用 Serverless 平台上实测内部钱包耗尽（DoW）攻击，并以指标采集代理结合马氏距离
-异常分析进行检测：性能开销低于 1.1\%，平均检测时延 1.86 秒，准确率超过 95.75\%。}
-
-\item Dongqi Han, Zhiliang Wang\corr, Wenqi Chen, Ying Zhong, Su Wang, \me{Han Zhang},
-Jiahai Yang, Xingang Shi, Xia Yin. ``DeepAID: Interpreting and Improving Deep
-Learning-based Anomaly Detection in Security Applications.'' \venue{ACM CCS 2021},
-pp.~3197--3217.
-\insight{面向安全领域\emph{无监督}深度异常检测模型的解释框架，
-使运维人员能够诊断模型误判并显著降低误报率。}
-
-\item Dongqi Han, Zhiliang Wang\corr, Wenqi Chen, Kai Wang, Rui Yu, Su Wang, \me{Han
-Zhang}, et al. ``Anomaly Detection in the Open World: Normality Shift Detection,
-Explanation, and Adaptation.'' \venue{NDSS 2023}.
-\insight{针对零正样本异常检测中的正常态漂移（仅用良性数据训练的模型在正常行为变化时受影响最大），
-实现漂移的检测、解释与自适应。}
-
-\item Tianyu Zhang, \me{Han Zhang}\corr, Yunze Wei, Yahui Li, Xingang Shi, Jilong
-Wang, Xia Yin. ``ACME++: A Secure Authorization Mechanism for ACME Clients in the Web PKI
-Ecosystem.'' \venue{ACM WWW 2025}, pp.~1058--1067.
-\insight{披露 \emph{ACME Authz 缓存攻击}——攻击者无需控制域名即可获取
-欺诈证书（在 Let's Encrypt 上实证），并提出开销可忽略的账户绑定缓解机制。}
-
-\item XinZhe Liu, Yahui Li\corr, \me{Han Zhang}, Xia Yin, Xingang Shi, Zhiliang Wang,
-Gang Ren, Jilong Wang, Jiangyuan Yao. ``Scalable and Interpretable Overlay Network
-Checking via Ensemble Verification.'' \venue{ACM CoNEXT 2025}.
-\insight{首个面向 overlay/underlay 网络的控制平面验证器；
-部署于全国性 FITI 试验设施，发现 22 处配置错误，相比 Batfish+ 最高提速 $102\times$。}
-
-\item Yahui Li, \me{Han Zhang}\corr, Jilong Wang, Xingang Shi, Xia Yin, Zhiliang Wang,
-Jiankun Hu, Congcong Miao, Jianping Wu. ``Proactively Verifying Quantitative Network
-Policy across Unsafe and Unreliable Environments.'' \venue{IEEE Transactions on
-Information Forensics and Security}, vol.~19, pp.~10099--10113, 2024.
-\insight{定量网络验证（QNV）不仅检查可达性等布尔策略，还能检查链路过载等定量策略，
-并覆盖故障场景；借助收敛转发的符号化模型，大规模网络也能在数分钟内完成验证。}
+\insight{在商用 Serverless 平台上实证钱包耗尽（DoW）攻击，并以平均 1.86 秒的时延、95.75\% 以上的准确率和低于 1.1\% 的开销将其检出。}
 
 \end{publist}
 
+% --------------------------------------------------------------- 科研项目
+\section{科研项目}
+\begin{itemize}
+  \item \textbf{国家自然科学基金面上项目}（No.~62572269）——
+        基于网络行为分析的分布式微服务架构应用异常检测技术研究。\textbf{项目负责人}。
+  \item \textbf{国家自然科学基金青年项目}（No.~62002009）——
+        面向批量传输的数据中心广域网资源分配研究。\textbf{项目负责人}。
+  \item \textbf{国家自然科学基金重大项目}（No.~62394322）——
+        智算融合网络组网与路由关键技术研究。\textbf{子课题负责人}。
+  \item \textbf{国家自然科学基金重点项目}（No.~61932011）——
+        基于区块链的物联网安全技术研究。\textbf{子课题负责人}。
+  \item \textbf{工信部重点研发项目}（No.~TC220A04A-78）——
+        高精度北斗车规级定位芯片及终端定位系统。\textbf{项目负责人}。
+  \item \textbf{科技部国家重点研发计划}（No.~2018YFB1800400）——
+        大规模安全可信寻址路由关键技术。参与。
+  \item \textbf{企业合作项目}（均为\textbf{项目负责人}）：中国电信——大规模广域网感知与优化技术研究；
+        腾讯科技——大规模微服务系统可观测性技术；深信服——应用行为感知的广域网传输优化技术；
+        绿盟科技——安全试验设施关键技术研究。
+\end{itemize}
+
+% ----------------------------------------------------- 系统与应用
+\section{系统成果与应用影响}
+\begin{itemize}
+  \item \textbf{中国电信}——混合链路保护技术应用于城域网，5 年降低建设成本超 40\%，服务 1.2 亿用户
+        （2025 年中国通信学会科学技术奖一等奖、2026 年世界互联网大会领先科技奖）；
+        骨干网线速加密流量检测与广域网感知优化。
+  \item \textbf{未来互联网试验设施（FITI）}——资源调度与试验服务系统保障设施稳定运行 3 年
+        （全国 40 个节点、100 余项大型试验），并部署了配置验证、可编程交换机入侵检测与 SRv6 诊断；
+        相关技术还应用于华为等 32 家企业及腾讯。
+  \item \textbf{证书态势感知}——建成国内首个证书态势感知平台，
+        应用于电信、银行等行业，检测全部央企及 2000 余家政府和关键事业单位，发现证书部署威胁上百个。
+  \item \textbf{CERNET / CERNET2}——基于 DeepFlow 的可观测性与路由异常分析，覆盖中国教育和科研计算机网。
+  \item \textbf{系统与开源}——DeepFlow（CNCF Sandbox 项目，GitHub 4000+ stars）、DeepTrace、
+        SiteGuard（线速入侵检测）、Kuiper（企业云即插即用网络管理）、智算中心智能运维平台（生产 GPU 集群 MTTR 降低 $5\times$）、
+        NetVerify（配置验证）、SRmesh（SRv6 探测）、IScan（互联网探测与知识库）；
+        公开数据集：GlassMiner Looking Glass 语料与加密流量入侵检测基准数据集。
+  \item 相关技术累计服务于电信运营商、国防军队、教育网与公有云，\textbf{惠及数亿用户}。
+\end{itemize}
+
+% --------------------------------------------------------------- 专利
+\section{发明专利}
+\noindent
+形成两个专利组合——\textbf{网络测量与安全}（27 项）与\textbf{网络智能}（19 项），其中约 30 项为第一发明人，
+涵盖可编程交换机上的高速加密流量双平面特征提取、内核态与用户态双路径分布式请求追踪、
+基于 ACME 协议的安全验证、跨域分段路由可信验证、基于带内网络遥测的 OSPF 路由异常检测、
+互联网测量服务挖掘等。
+
+% --------------------------------------------------------------- 学术服务
+\section{学术服务}
+\begin{itemize}
+  \item \textbf{程序委员会共同主席}——ACM SIGCOMM NGNO Workshop 2025。
+  \item \textbf{差旅资助共同主席}——ACM APNet 2025。
+  \item \textbf{程序委员会委员}——USENIX NSDI 2027（Spring）；USENIX Security 2027；
+        IEEE INFOCOM 2023、2024、2026、2027；ACM CoNEXT 2025、2026。
+  \item \textbf{期刊编委}——《通信技术》。\textbf{客座编辑}——MDPI \emph{Electronics}；
+        \emph{IEEE Journal on Selected Areas in Communications}（JSAC）。
+  \item \textbf{期刊审稿人}——IEEE/ACM Transactions on Networking；IEEE Transactions on
+        Parallel and Distributed Systems；IEEE Transactions on Information Forensics
+        and Security。
+\end{itemize}
+
+% -------------------------------------------------------------- 教学
+\section{教学工作}
+\begin{kvlist}
+  \kvitem{2023、2024 秋季学期}{\textbf{互联网工程}——本科生课程，32 学时。
+    \note{涵盖路由、流量工程、可观测性与互联网测量，含实验环节。}}
+  \kvitem{2022--2024 秋季学期}{\textbf{网络优化理论与方法}——研究生课程，32 学时。}
+  \kvitem{2022--2025 春季学期}{\textbf{网络异常检测}——研究生课程，32 学时。}
+\end{kvlist}
+
+% -------------------------------------------------------------- 学生
+\section{指导学生}
+\subsection*{在读（13 人）}
+{\small\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.7cm}X@{}}
+赵铠阳 & 博士·五年级 & SRv6 探测；与尹霞教授、吴建平院士联合指导 \\
+耿彦涛 & 博士·四年级 & DeepTrace 负责人 \\
+高杨宸严 & 博士·四年级 & 与赵有健教授联合指导 \\
+刘雪枫 & 博士·三年级 & 网络验证 \\
+肖泽基 & 博士·三年级 & 与王继龙教授联合指导 \\
+Boyang Wang & 博士·二年级 & 与尹霞教授联合指导 \\
+童彦图 & 博士·一年级 & SRv6 / 网络测量 \\
+李\ 卓 & 硕士·三年级 & 加密流量入侵检测 \\
+Hanyang Lin & 硕士·二年级 & eBPF 可观测性 \\
+武志衡 & 硕士·二年级 & 分布式追踪 \\
+钱林强 & 硕士·一年级 & 可编程数据平面 \\
+佟\ 瑶 & 硕士·一年级 & 与尹霞教授联合指导 \\
+彭可心 & 硕士·一年级 & 与赵有健教授联合指导 \\
+\end{tabularx}\par}
+
+\subsection*{已毕业（6 人）}
+{\small\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.7cm}X@{}}
+沈俊贤 & 博士 & 华南理工大学 助理教授 \\
+Heng Yu & 博士 & 中关村实验室 \\
+Yi Qiao & 博士 & 中国航天科技集团 \\
+Shangbin Han & 博士 & 泉城实验室 \\
+汤之韫 & 硕士 & 华为技术有限公司 \\
+李嘉睿 & 硕士 & 阿里云 \\
+\end{tabularx}\par}
+
 % ------------------------------------------------------ 论文全表
-\section{论文列表（按年份）}
-\note{\me{加粗}为本人；\corr{} 表示通信作者。}
+\section{完整论文列表（按年份）}
+% Reference material, set by \referencestyle (one size smaller, so that the
+% selected list stays the visual focus). Scoped here on purpose; it must not
+% depend on a declaration leaking in from the previous section.
+\begingroup\referencestyle
 
 \subsection*{2027}
 \begin{publist}
 \item Kaiyang Zhao, \me{Han Zhang}\corr, Tianpeng Zhang, Yantu Tong, Zeji Xiao,
 Xuefeng Liu, Xia Yin, Jianping Wu. ``Kuiper: Enterprise Cloud Plug-and-Play Network
 Management Platform.'' \venue{USENIX NSDI 2027}. \note{（待刊）}
+\item Yantao Geng, \me{Han Zhang}\corr, Haojun He, Junxian Shen, Yahui Li, Hongbo Li,
+Jilong Wang, Xia Yin. ``NetShield: Efficient and Accurate East-West Container Traffic
+Anomaly Detection Based on Application-Aware Function Graph.'' \venue{USENIX NSDI 2027}.
+\note{（待刊）}
+\item Xuefeng Liu, \me{Han Zhang}\corr, Shize Zhang, Zheyan Zheng, Yong Pan, Junkai Niu,
+Xiong Xiao, Xiuzhen Guo, Tieying Qin, Yahui Li, Xia Yin, Peng Cheng, Biao Lyu. ``Cloud
+Network Data Management with DATACUBE: Enabling Elasticity, Fast Query and Unified
+Storage.'' \venue{USENIX NSDI 2027}. \note{（待刊）}
+\item Yantu Tong, \me{Han Zhang}\corr, Yangchenyan Gao, Yao Tong, Kexin Peng, Kaiyang
+Zhao, Youjian Zhao. ``CRTE: Phase-Aware Traffic Engineering for Cross-Region LLM
+Training.'' \venue{IEEE INFOCOM 2027}. \note{（待刊）}
+\item Kaiyang Zhao, \me{Han Zhang}\corr, Jianping Wu. ``BackupScope: Scalable
+Backup-Path Latency Measurement in SRv6 Networks.'' \venue{IEEE INFOCOM 2027}.
+\note{（待刊）}
 \end{publist}
 
 \subsection*{2026}
@@ -562,147 +601,6 @@ C\&C Traces.'' \venue{IEEE HST 2015}.
 \item Haijun Geng, Xingang Shi, Xia Yin, Zhiliang Wang, \me{Han Zhang}, Jiangyuan Yao.
 ``Let More Nodes Have a Second Choice.'' \venue{IEEE IPCCC 2014}.
 \end{publist}
-
-% --------------------------------------------------------------- 科研项目
-\section{科研项目}
-\begin{itemize}
-  \item \textbf{国家自然科学基金面上项目}（No.~62572269）——
-        基于网络行为分析的分布式微服务架构应用异常检测技术研究。\textbf{项目负责人}。
-  \item \textbf{国家自然科学基金青年项目}（No.~62002009）——
-        面向批量传输的数据中心广域网资源分配研究。\textbf{项目负责人}。
-  \item \textbf{国家自然科学基金重大项目}（No.~62394322）——
-        智算融合网络组网与路由关键技术研究。\textbf{子课题负责人}。
-  \item \textbf{国家自然科学基金重点项目}（No.~61932011）——
-        基于区块链的物联网安全技术研究。\textbf{子课题负责人}。
-  \item \textbf{工信部重点研发项目}（No.~TC220A04A-78）——
-        高精度北斗车规级定位芯片及终端定位系统。\textbf{项目负责人}。
-  \item \textbf{科技部国家重点研发计划}（No.~2018YFB1800400）——
-        大规模安全可信寻址路由关键技术。参与。
-  \item \textbf{企业合作项目}（均为\textbf{项目负责人}）：中国电信——大规模广域网感知与优化技术研究；
-        腾讯科技——大规模微服务系统可观测性技术；深信服——应用行为感知的广域网传输优化技术；
-        绿盟科技——安全试验设施关键技术研究。
-\end{itemize}
-
-% ---------------------------------------------------- 系统与开源
-\section{生产系统与开源成果}
-\begin{itemize}
-  \item \textbf{DeepFlow}——面向云原生与 AI 基础设施的零代码 eBPF 可观测性平台
-        （Kubernetes、服务网格、Serverless 平台、LLM / AI 智能体流水线）。
-        \textbf{CNCF Sandbox 项目}；GitHub 4000+ stars、450+ forks；部署于数万台主机。
-        \note{SIGCOMM'23}
-  \item \textbf{DeepTrace}——面向智算中心与大规模微服务的无侵入分布式应用追踪与故障监控；
-        高并发下准确率超过 95\%，已被数十家企业用于生产环境。170+ stars。
-        \note{SIGCOMM'25、ICSE'26}
-  \item \textbf{SRmesh 探测工具包}——切片并行 SRv6 探测，以 $O(1)$ 轮次获得全网状时延图；
-        在国家级 FITI 试验设施上验证。\note{ICNP'25、ToN'26}
-  \item \textbf{IScan}——持续的互联网主动 / 被动探测（IP 空间、BGP/RPKI 路由、CT 日志与 Web-PKI），
-        汇聚为可查询的互联网知识库。\note{WWW'25、WWW'26}
-  \item \textbf{Kuiper / 智算中心智能运维}——整合故障管理、安全事件响应、配置管理与网络验证的
-        全栈 AIOps 平台；在生产 GPU 集群环境中将 MTTR 降低 $5\times$。
-        \note{NSDI'27、ICNP'25、ToN'26}
-  \item \textbf{SiteGuard / 智算中心出入口防护}——智算中心出入口流量监测与机器学习威胁检测，
-        可运行于可编程交换机（P4/Tofino）、DPU、SmartNIC 与 eBPF，达到 Tbps 量级线速。
-        \note{SIGCOMM'25、SIGCOMM'26}
-  \item \textbf{NetVerify 套件}——面向配置、覆盖网与定量策略的静态验证与仿真工具族，
-        已应用于 FITI 与 CERNET。\note{TIFS'24、CoNEXT'25、INFOCOM'26}
-  \item \textbf{公开数据集}——GlassMiner Looking-Glass 语料（WWW'26）；
-        带标注的加密流量 IDS 基准数据集（SIGCOMM'25/'26、CCS'21、NDSS'23）。
-\end{itemize}
-
-% -------------------------------------------------------------- 成果转化
-\section{成果转化与国家级影响}
-\begin{itemize}
-  \item \textbf{中国电信城域网与骨干网}——混合链路保护技术应用于城域网，5 年降低建设成本超 40\%，
-        服务 1.2 亿用户（2025 年中国通信学会科学技术奖一等奖、2026 年世界互联网大会领先科技奖）；
-        线速加密流量异常检测；大规模广域网感知与优化。
-  \item \textbf{未来互联网试验设施（FITI）}——资源调度与试验服务系统保障设施稳定运行 3 年
-        （全国 40 个节点、100 余项大型试验）；配置与覆盖网验证；可编程交换机入侵检测与 SRv6 诊断。
-        相关技术应用于华为等 32 家企业及腾讯。
-  \item \textbf{证书系统态势感知平台}——国内首个，应用于电信、银行等行业，检测全部央企及 2000 余家
-        政府和关键事业单位，发现证书部署威胁上百个。
-  \item \textbf{CERNET / CERNET2}——基于 DeepFlow 的可观测性与路由异常分析，
-        覆盖中国教育和科研计算机网。
-  \item \textbf{腾讯云}——大规模微服务系统可观测性；跨数据中心广域网流量工程联合设计。
-  \item \textbf{深信服}——面向企业 SD-WAN 产品的应用感知广域网传输优化。
-  \item \textbf{绿盟科技}——安全试验设施与大规模流量分析关键技术。
-  \item 相关技术累计服务于电信运营商、国防军队、教育网与公有云，\textbf{惠及数亿终端用户}。
-\end{itemize}
-
-% --------------------------------------------------------------- 专利
-\section{发明专利}
-\note{形成两个专利组合——\textbf{网络测量与安全}（27 项）与\textbf{网络智能}（19 项），
-其中绝大多数为第一发明人。代表性专利：}
-\begin{itemize}
-  \item 基于可编程交换机的高速加密流量双平面特征提取技术。
-  \item 基于频域增强与单类自适应学习的加密流量异常检测技术。
-  \item 基于内核态与用户态双路径协议特征解析的分布式请求追踪方法。
-  \item 基于本地异常感知的元数据驱动型分布式请求追踪方法。
-  \item 面向 SD-WAN 的基于 AE-DQN 的双阶段自适应异常流量检测系统。
-  \item 深度学习恶意流量检测的预训练数据源审计方法。
-  \item 基于 ACME 协议的安全验证方法、系统及相关装置。
-  \item 面向跨域分段路由的可信验证方法技术。
-  \item 基于带内网络遥测的 OSPF 路由异常检测方法技术。
-  \item 一种面向网络快速重路由的完美路由树构建方法。
-  \item 互联网测量服务挖掘方法；互联网路由器地理定位方法。
-  \item 服务等级目标违规诊断方法、装置、设备及介质。
-\end{itemize}
-
-% --------------------------------------------------------------- 学术服务
-\section{学术服务}
-\begin{itemize}
-  \item \textbf{程序委员会共同主席}——ACM SIGCOMM NGNO Workshop 2025。
-  \item \textbf{差旅资助共同主席}——ACM APNet 2025。
-  \item \textbf{程序委员会委员}——USENIX NSDI 2027（Spring）；USENIX Security 2027；
-        IEEE INFOCOM 2023、2024、2025、2027；ACM CoNEXT 2025、2026；
-        IEEE ICNP 2024、2025。
-  \item \textbf{期刊编委}——《通信技术》。\textbf{客座编辑}——MDPI \emph{Electronics}；
-        \emph{IEEE Journal on Selected Areas in Communications}（JSAC）。
-  \item \textbf{期刊审稿人}——IEEE/ACM Transactions on Networking；IEEE Transactions on
-        Parallel and Distributed Systems；IEEE Transactions on Information Forensics
-        and Security。
-\end{itemize}
-
-% -------------------------------------------------------------- 教学
-\section{教学工作}
-\begin{kvlist}
-  \kvitem{2023、2024 秋季学期}{\textbf{互联网工程}——本科生课程，32 学时。
-    \note{涵盖路由、流量工程、可观测性与互联网测量，含实验环节。}}
-  \kvitem{2022--2024 秋季学期}{\textbf{网络优化理论与方法}——研究生课程，32 学时。}
-  \kvitem{2022--2025 春季学期}{\textbf{网络异常检测}——研究生课程，32 学时。}
-\end{kvlist}
-
-% -------------------------------------------------------------- 学生
-\section{指导学生}
-\subsection*{在读（13 人）}
-\noindent\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.7cm}X@{}}
-赵铠阳 & 博士·五年级 & SRv6 探测（ICNP'25、ToN'26）；与尹霞教授、吴建平院士联合指导 \\
-耿彦涛 & 博士·四年级 & DeepTrace 负责人（SIGCOMM'25、ICSE'26） \\
-高杨宸严 & 博士·四年级 & 与赵有健教授联合指导 \\
-刘雪枫 & 博士·三年级 & 网络验证 \\
-肖泽基 & 博士·三年级 & 与王继龙教授联合指导 \\
-Boyang Wang & 博士·二年级 & 与尹霞教授联合指导 \\
-童彦图 & 博士·一年级 & SRv6 / 网络测量 \\
-李\ 卓 & 硕士·三年级 & 加密流量入侵检测 \\
-Hanyang Lin & 硕士·二年级 & eBPF 可观测性 \\
-武志衡 & 硕士·二年级 & 分布式追踪 \\
-钱林强 & 硕士·一年级 & 可编程数据平面 \\
-佟\ 瑶 & 硕士·一年级 & 与尹霞教授联合指导 \\
-彭可心 & 硕士·一年级 & 与赵有健教授联合指导 \\
-\end{tabularx}
-
-\subsection*{已毕业（6 人）}
-\noindent\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.7cm}X@{}}
-沈俊贤 & 博士 & 华南理工大学 助理教授 \note{（SIGCOMM'23、'25；ToN'26）} \\
-Heng Yu & 博士 & 中关村实验室 \note{（TPDS'23）} \\
-Yi Qiao & 博士 & 中国航天科技集团 \note{（INFOCOM'24；TPDS'22）} \\
-Shangbin Han & 博士 & 泉城实验室 \note{（TIFS'21）} \\
-汤之韫 & 硕士 & 华为技术有限公司 \\
-李嘉睿 & 硕士 & 阿里云 \\
-\end{tabularx}
-
-\vspace{6pt}
-\noindent\note{正在招收 2027 年秋季入学的博士 / 硕士研究生，具备系统编程经验者尤佳。}
+\endgroup
 
 \end{document}

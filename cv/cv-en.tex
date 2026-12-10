@@ -40,56 +40,90 @@
 \vspace{2pt}
 
 % ------------------------------------------------------------- statement
-\section*{Research Statement}
+\section*{Research Overview}
 \noindent
-My research develops \textbf{measurement, resource-scheduling, intelligent-operations
-and security} technologies for \textbf{AI and network infrastructure}: the Internet (BGP,
-RPKI, DNS, Web PKI), carrier backbones and metropolitan networks, the
-\textbf{FITI / CERNET / CERNET2} national testbeds, and AI data centers. The work is
-driven by national needs, built with industry, and organised along three directions that
-serve one goal --- \emph{AI and network infrastructure that is observable, efficiently
-scheduled, well operated and secure}:
-
-\begin{enumerate}[leftmargin=1.6em,label=\textbf{\arabic*.}]
-  \item \textbf{AI \& Network Infrastructure Measurement.} Making production
-  infrastructure observable at line rate and with zero application changes: zero-code
-  distributed tracing with eBPF (SIGCOMM'23, SIGCOMM'25, ICSE'26); SRv6 probing and
-  latency-bottleneck diagnosis (ICNP'25, ToN'26); flow measurement on programmable
-  switches (TPDS'22); and Internet-scale measurement of Looking-Glass services, AS
-  relationships and interdomain routing (WWW'26, ToN'25, ICNP'26).
-  \item \textbf{AI \& Network Infrastructure Resource Scheduling.} Turning measurements
-  into efficient, failure-resilient use of bandwidth and compute: reliability-aware
-  routing with hybrid link protection (IPCCC'14, ICC'15, JCN'20), deployed in China
-  Telecom's metropolitan networks; inter-DC WAN traffic engineering with availability
-  guarantees (CoNEXT'21, ToN'22); resource scheduling and experiment services for the
-  FITI testbed; centralised network
-  utility maximisation (ICNP'22, ToN'25); routing algebra (INFOCOM'25); in-network
-  acceleration on programmable switches (INFOCOM'24, TPDS'22); FaaS platforms for
-  network functions (TPDS'23); service-function-chain embedding and scheduling
-  (TPDS'26); and plug-and-play network management for enterprise clouds (NSDI'27).
+My research develops \textbf{measurement, resource-scheduling, and intelligent operations
+\& security} technologies for \textbf{AI and network infrastructure}: the Internet (BGP,
+RPKI, DNS, Web PKI), ISP and carrier backbones, the \textbf{FITI / CERNET / CERNET2} national
+testbeds, and AI data centers from intelligent-computing clusters to hyperscale and
+serverless clouds. Driven by national needs and built with industry, the \textbf{three directions}
+below serve one goal: infrastructure that is observable, efficiently scheduled, well
+operated and secure by design.
+\begin{enumerate}[leftmargin=1.5em,label=\textbf{\arabic*.}]
+  \item \textbf{AI \& Network Infrastructure Measurement.} AI data centers and networks are
+  huge, multi-protocol, fast and mostly encrypted, so being unable to see, measure or keep
+  up is the first bottleneck for both operations and security. We build a zero-intrusion,
+  line-rate, full-coverage measurement stack across applications, networks and the Internet:\tight
+  \begin{subpoints}
+    \item \textbf{Zero-code distributed tracing}: a network-centric tracing plane
+    reconstructs request causality with eBPF without changing application code;
+    transaction-based tracing and method-level delay estimation keep accuracy above 95\%
+    under high concurrency and add a further 51\% over DeepFlow and TraceWeaver (\sysref{pub-deepflow}{DeepFlow}{SIGCOMM'23},
+    \sysref{pub-deeptrace}{DeepTrace}{SIGCOMM'25},
+    \sysref{pub-icse26}{FlowScope}{ICSE'26}).\tight
+    \item \textbf{Line-rate measurement and SRv6 probing}: accurate flow records at line
+    rate on programmable switches; deterministic SR probing and progressive diagnosis
+    locate latency bottlenecks in SRv6 networks with more than 90\% less probe overhead
+    (\sysref{pub-hashflow}{HashFlow}{TPDS'22},
+    \sysref{pub-srmesh}{SRmesh}{ICNP'25},
+    \sysref{pub-srv6}{}{ToN'26}).\tight
+    \item \textbf{Internet-scale measurement}: Looking-Glass discovery that adds 7{,}558
+    vantage points, AS-relationship inference with up to 2.9$\times$ lower error, and a
+    corpus of more than ten billion certificates built from IPv6 active probing plus
+    operator-side and endpoint-side extraction (\sysref{pub-glassminer}{GlassMiner}{WWW'26},
+    \sysref{pub-hela}{HELA}{ToN'25}).\tight
+  \end{subpoints}
+  \item \textbf{AI \& Network Infrastructure Resource Scheduling.} Bandwidth, routes,
+  compute and network functions in testbeds, carrier networks and AI / cloud data centers
+  must be used both economically and reliably. We bring reliability and availability into
+  routing and scheduling, from links and WANs up to compute and network functions:\tight
+  \begin{subpoints}
+    \item \textbf{Reliability-driven routing and traffic engineering}: hybrid link
+    protection brings reliability into route computation and needs 30\% fewer devices for
+    the same reliability; availability-guaranteed inter-DC traffic engineering speeds up
+    admission control 30$\times$ and meets 23--60\% more demands; a routing algebra covers
+    non-commutative metrics (\sysref{pub-conext21}{BATE}{CoNEXT'21},
+    \sysref{pub-ton22}{TEDAT}{ToN'22},
+    \sysref{pub-infocom25}{}{INFOCOM'25}).\tight
+    \item \textbf{Testbed and enterprise-cloud network management}: an
+    experiment-environment description language and a layered resource model let FITI
+    experiments be defined flexibly, created in batches and scheduled on demand; Kuiper
+    brings plug-and-play management to enterprise cloud networks, generating multi-vendor
+    configurations with large language models and verifying them at runtime (\sysref{pub-kuiper}{Kuiper}{NSDI'27}).\tight
+    \item \textbf{Compute and network-function scheduling}: delay-aware
+    service-function-chain embedding (46--64\% lower cost), a FaaS platform for network
+    functions (more than 10$\times$ throughput), centralised network utility maximisation,
+    and in-network acceleration on programmable switches (\sysref{pub-sfc}{SFCES}{TPDS'26},
+    \sysref{pub-serpens}{Serpens}{TPDS'23},
+    \sysref{pub-infocom24}{NetFEC}{INFOCOM'24}).\tight
+  \end{subpoints}
   \item \textbf{AI \& Network Infrastructure Intelligent Operations \& Security.}
-  Verifying configurations, diagnosing failures and detecting attacks before they
-  spread: configuration verification at carrier scale (TIFS'24, CoNEXT'25, INFOCOM'26);
-  inline intrusion detection on programmable switches, in production at ISPs
-  (SIGCOMM'25, SIGCOMM'26); interpretable and shift-aware anomaly detection (CCS'21,
-  NDSS'23); provenance-based APT and serverless Denial-of-Wallet detection (TIFS'22,
-  TIFS'25, CCS'22, ToN'26); and situational awareness of Internet trust infrastructure
-  --- certificates, Web PKI and routing (WWW'25, CCS'26).
+  Misconfigurations, silent failures and encrypted attacks are the main threats to the
+  infrastructure, and they tend to arise where layers, domains and trust systems meet. We
+  combine formal verification with interpretable AI:\tight
+  \begin{subpoints}
+    \item \textbf{Configuration verification and intelligent operations}:
+    quantitative-policy, overlay-ensemble and environment-reduction verification find
+    configuration errors more than 10$\times$ faster; on the nationwide FITI network the
+    overlay verifier found 22 misconfigurations and runs up to 102$\times$ faster than
+    Batfish+ (\sysref{pub-tifs24}{QNV}{TIFS'24},
+    \sysref{pub-conext25}{MEV}{CoNEXT'25},
+    \sysref{pub-infocom26}{Bulwark}{INFOCOM'26}).\tight
+    \item \textbf{Line-rate, trustworthy intrusion detection}: dual-plane detection on
+    programmable switches identifies encrypted malicious traffic at Tbps with about 90\%
+    accuracy within minutes, and interpretation and normality-shift adaptation make deep
+    detectors usable in practice, recognised by the IRTF Applied Networking Research Prize
+    (\sysref{pub-deepshield}{DeepShield}{SIGCOMM'25},
+    \sysref{pub-sigcomm26}{SiteGuard}{SIGCOMM'26},
+    \sysref{pub-ccs21}{DeepAID}{CCS'21},
+    \sysref{pub-ndss23}{OWAD}{NDSS'23}).\tight
+    \item \textbf{Situational awareness of Internet trust infrastructure}:
+    certificate-centric monitoring detects issuance, deployment and usage anomalies with
+    more than 30\% higher accuracy than baselines, and a trust-dependency graph links
+    certificates, domains, IP prefixes and ASes (\sysref{pub-acme}{ACME++}{WWW'25},
+    \sysref{}{Parade}{CCS'26}).\tight
+  \end{subpoints}
 \end{enumerate}
-
-% ----------------------------------------------------------- bibliometrics
-\section*{Bibliometrics}
-\metricrow{%
-  \metric{1{,}730}{Citations}\hfill
-  \metric{17}{h-index}\hfill
-  \metric{29}{i10-index}\hfill
-  \metric{$\sim$100}{Papers}\hfill
-  \metric{13}{Advisees}}
-\vspace{6pt}
-
-\noindent\note{Google Scholar, 2026. Nearly 100 papers in top-tier venues including ACM
-SIGCOMM, USENIX NSDI, ACM CCS, NDSS, ACM CoNEXT, ACM WWW, ACM ICSE, IEEE INFOCOM,
-IEEE/ACM Transactions on Networking, IEEE TIFS and IEEE TPDS.}
 
 % -------------------------------------------------------------- education
 \section{Education}
@@ -107,7 +141,7 @@ IEEE/ACM Transactions on Networking, IEEE TIFS and IEEE TPDS.}
 
 % ---------------------------------------------------------------- awards
 \section{Selected Awards \& Honours}
-\begin{itemize}
+\begin{itemize}[before=\keeptogether]
   \item \textbf{World Internet Conference Leading Technology Award}
         (\cn{世界互联网大会领先科技奖}), 2026. \note{International}
   \item \textbf{Applied Networking Research Prize (ANRP)}, IRTF / Internet Society ---
@@ -122,173 +156,193 @@ IEEE/ACM Transactions on Networking, IEEE TIFS and IEEE TPDS.}
 \end{itemize}
 
 % --------------------------------------------------- selected publications
-\section{Selected Publications}
-\note{\me{Bold} = author; \corr{} = corresponding author. Full list by year follows.}
-\subsection*{AI \& Network Infrastructure Measurement}
+\section[Selected Publications]{Selected Publications\headnote{\textbf{Bold} = author;
+  \textsuperscript{*} = corresponding author; full list at the end}}
+\leadin{Nearly 100 papers in top-tier conferences and journals, including ACM SIGCOMM,
+USENIX NSDI, ACM CCS, NDSS, ACM CoNEXT, ACM WWW, ACM ICSE, IEEE INFOCOM, IEEE/ACM
+Transactions on Networking, IEEE TIFS and IEEE TPDS. Representative papers:}
 \begin{publist}
 
 \item Junxian Shen, \me{Han Zhang}\corr, Yang Xiang, Xingang Shi, Xinrui Li, Yunxi
 Shen, Zijian Zhang, Sicheng Wang, Yanhui Yang, Yu Zhou, Mingwei Xu, Jilong Wang.
 ``Network-Centric Distributed Tracing with DeepFlow: Troubleshooting Your
 Microservices in Zero Code.'' \venue{ACM SIGCOMM 2023}, pp.~420--437.
-\insight{Network-centric tracing plane with implicit context propagation --- zero
-application code change. Open-sourced as a de-facto standard for cloud-native
-observability (CNCF Sandbox, 4{,}000+ stars, tens of thousands of hosts).}
+\insight{Open-sourced as a de-facto standard for cloud-native observability; it has located more than 71 critical performance anomalies for over 26 companies, cutting troubleshooting from hours to minutes.}
 
 \item Yantao Geng, \me{Han Zhang}\corr, Zhiheng Wu, Yahui Li, Jilong Wang, Xia Yin.
 ``Low-Overhead Distributed Application Observation with DeepTrace: Achieving Accurate
 Tracing in Production Systems.'' \venue{ACM SIGCOMM 2025}, pp.~1056--1069.
-\insight{Transaction-based non-intrusive tracing: API endpoints and transaction fields in
-request content group requests into transactions, so traces are not merged by mistake;
-$>$95\% accuracy under high concurrency; used in production by dozens of companies.}
-
-\item Yantao Geng, \me{Han Zhang}\corr, Zhiheng Wu, Yahui Li, Jilong Wang, Xia Yin.
-``Non-Intrusive Distributed Tracing with Method-Level Delay Estimation for
-Microservices Troubleshooting.'' \venue{ACM/IEEE ICSE 2026}, pp.~1661--1673.
-\insight{FlowScope estimates method-level causal delay distributions by cross-correlation
-and rebuilds traces iteratively under multiple constraints, improving tracing accuracy by
-51\% over DeepFlow and TraceWeaver.}
-
-\item Kaiyang Zhao, \me{Han Zhang}\corr, Yao Tong, Yahui Li, Xingang Shi, Zhiliang
-Wang, Xia Yin, Jianping Wu. ``SRmesh: Deterministic and Efficient Diagnosis of Latency
-Bottleneck Links in SRv6 Networks.'' \venue{IEEE ICNP 2025}, pp.~1--12.
-\insight{SR-based probes on deterministic paths, latency-based multipath inference and
-progressive diagnosis locate latency-bottleneck links in SRv6 networks with up to 91.9\%
-less probe overhead.}
-
-\item Yunze Wei, Xingang Shi, \me{Han Zhang}\corr, Tianyu Zhang, Yahui Li, Xia Yin.
-``GlassMiner: Mining Looking Glass Services via Structure-Semantics Fusion for Web
-Observability.'' \venue{ACM WWW 2026}, pp.~7576--7587.
-\insight{Structure-semantics fusion with LLM-based classification uncovers 3{,}867
-Looking-Glass webpages and 7{,}558 vantage points missing from public lists ---
-1.82$\times$ more discoveries at 3.43$\times$ the mining efficiency --- and uses them to
-study routing detours in two large CDNs.}
-
-\end{publist}
-
-\subsection*{AI \& Network Infrastructure Resource Scheduling}
-\begin{publist}[resume]
+\insight{Used in production by dozens of companies for failure diagnosis and resource optimization.}
 
 \item Kaiyang Zhao, \me{Han Zhang}\corr, Tianpeng Zhang, Yantu Tong, Zeji Xiao,
 Xuefeng Liu, Xia Yin, Jianping Wu. ``Kuiper: Enterprise Cloud Plug-and-Play Network
 Management Platform.'' \venue{USENIX NSDI 2027}.
-\insight{Unified AIOps control plane for enterprise clouds --- fault management,
-security-event response and configuration management over one telemetry and
-verification substrate.}
-
-\item \me{Han Zhang}, Xingang Shi\corr, Xia Yin, Jilong Wang, Zhiliang Wang, Yingya
-Guo, Tian Lan. ``Boosting Bandwidth Availability over Inter-DC WAN.''
-\venue{ACM CoNEXT 2021}, pp.~297--312.
-\insight{Bandwidth-availability traffic engineering for inter-DC WANs: online admission
-control 30$\times$ faster than the optimal strategy ($<$4\% false rejections), and
-23--60\% more demands meeting their availability targets than FFC and TEAVAR.}
-
-\item Yi Qiao, \me{Han Zhang}\corr, Jilong Wang. ``NetFEC: In-Network FEC Encoding
-Acceleration for Latency-Sensitive Multimedia Applications.''
-\venue{IEEE INFOCOM 2024}, pp.~2348--2357.
-\insight{Offloads the entire FEC encoding of latency-sensitive media to programmable
-switching ASICs; a ghost-packet mechanism preserves congestion control, pacing and
-statistics. Integrated with WebRTC, it removes the server CPU burden at negligible
-overhead.}
-
-\item Heng Yu, \me{Han Zhang}\corr, Junxian Shen, Yantao Geng, et al. ``Serpens: A
-High-Performance FaaS Platform for Network Functions.'' \venue{IEEE Transactions on
-Parallel and Distributed Systems}, vol.~34, no.~8, pp.~2448--2463, 2023.
-\insight{FaaS platform for network functions with a reusable NF runtime, local state
-access and improved service chaining: more than 10$\times$ the throughput and over 90\%
-lower latency than NFs and SFCs on existing FaaS platforms.}
-
-\item Ying Tian, Zhiliang Wang\corr, Xia Yin, Xingang Shi, Jiahai Yang, \me{Han
-Zhang}\corr. ``Centralized Network Utility Maximization with Accelerated Gradient
-Method.'' \venue{IEEE Transactions on Networking}, 2025.
-\insight{Smooth utility and penalty functions make Nesterov's accelerated gradient method
-applicable to centralised NUM: an $O(d/t^2)$ convergence rate that scales with the number
-of flows, including prioritised flows on multiple paths.}
-
-\end{publist}
-
-\subsection*{AI \& Network Infrastructure Intelligent Operations \& Security}
-\begin{publist}[resume]
+\insight{In production for over six years across more than 20 enterprises and used by hundreds of network administrators; it saves hours of deployment work per application release and brings new vendor equipment online within a few hours.}
 
 \item \me{Han Zhang}, Xuefeng Liu, Linqiang Qian, Guyue Liu, Tianyu Zhang, Kaiyang
 Zhao, Yantu Tong, Zeji Xiao, Dongbiao He, Yahui Li, Ke Ruan, Jilong Wang, Yongqing
 Zhu, Xia Yin. ``Towards High-Performance Intrusion Detection with Robustness
 Guarantees on Programmable Switches at ISP Scale.'' \venue{ACM SIGCOMM 2026},
 pp.~1282--1298.
-\insight{Inline NIDS on programmable switches protecting enterprise campus sites connected
-to ISPs: dual-plane feature extraction, a one-class model trained on benign traffic only,
-and online updates; in production for more than three years, detecting malicious traffic
-with $\sim$90\% accuracy within minutes.}
-
-\item \me{Han Zhang}, Guyue Liu\corr, Xingang Shi, Yahui Li, Jilong Wang, Yongqing
-Zhu, Ke Ruan, Jie Liang, Xia Yin. ``Achieving High-Speed and Robust Encrypted Traffic
-Anomaly Detection with Programmable Switches.'' \venue{ACM SIGCOMM 2025},
-pp.~1254--1256.
-\insight{Dual-plane feature extraction plus a lightweight one-class model resolves the
-tension between deep-learning accuracy and switch-ASIC constraints; two years in
-production, 10+ critical attack events found, 10M+ servers protected for two ISPs.}
-
-\item Yunze Wei, Xingang Shi, Minghao Zhang, Zhaozhen Wang, Qiang Ma, \me{Han Zhang},
-Yahui Li, Xia Yin. ``Parade: Unified and Data-Driven Prefix-AS Semantics for BGP
-Anomaly Detection.'' \venue{ACM CCS 2026}.
-\insight{A unified, data-driven prefix-to-AS semantic model that turns fragmented BGP
-observations into consistent ground truth for anomaly detection.}
+\insight{Inline intrusion detection on programmable switches, protecting enterprise campus sites connected to ISPs in production for more than three years.}
 
 \item Junxian Shen, \me{Han Zhang}\corr, Yantao Geng, Jiawei Li, Jilong Wang, Mingwei
 Xu. ``Gringotts: Fast and Accurate Internal Denial-of-Wallet Detection for Serverless
 Computing.'' \venue{ACM CCS 2022}, pp.~2627--2641.
-\insight{Real-world Denial-of-Wallet attacks on commodity serverless platforms, detected by
-a metrics-collection agent plus Mahalanobis-distance analysis: $<$1.1\% overhead,
-1.86\,s mean detection delay, $>$95.75\% accuracy.}
-
-\item Dongqi Han, Zhiliang Wang\corr, Wenqi Chen, Ying Zhong, Su Wang, \me{Han Zhang},
-Jiahai Yang, Xingang Shi, Xia Yin. ``DeepAID: Interpreting and Improving Deep
-Learning-based Anomaly Detection in Security Applications.'' \venue{ACM CCS 2021},
-pp.~3197--3217.
-\insight{Interpretation framework for \emph{unsupervised} deep anomaly detectors in
-security domains, enabling operators to diagnose model mistakes and cut false
-positives.}
-
-\item Dongqi Han, Zhiliang Wang\corr, Wenqi Chen, Kai Wang, Rui Yu, Su Wang, \me{Han
-Zhang}, et al. ``Anomaly Detection in the Open World: Normality Shift Detection,
-Explanation, and Adaptation.'' \venue{NDSS 2023}.
-\insight{Detects, explains and adapts to normality shift in zero-positive anomaly
-detection, where models trained only on benign data suffer most when normal behaviour
-drifts.}
-
-\item Tianyu Zhang, \me{Han Zhang}\corr, Yunze Wei, Yahui Li, Xingang Shi, Jilong
-Wang, Xia Yin. ``ACME++: A Secure Authorization Mechanism for ACME Clients in the Web PKI
-Ecosystem.'' \venue{ACM WWW 2025}, pp.~1058--1067.
-\insight{Discloses the \emph{ACME Authz Cache Attack} --- fraudulent certificates
-without domain control, demonstrated against Let's Encrypt --- and proposes an
-account-binding mitigation with negligible CA-side overhead.}
-
-\item XinZhe Liu, Yahui Li\corr, \me{Han Zhang}, Xia Yin, Xingang Shi, Zhiliang Wang,
-Gang Ren, Jilong Wang, Jiangyuan Yao. ``Scalable and Interpretable Overlay Network
-Checking via Ensemble Verification.'' \venue{ACM CoNEXT 2025}.
-\insight{First control-plane verifier for overlay/underlay networks; deployed on the
-nationwide FITI testbed where it found 22 misconfigurations, with up to $102\times$
-speedup over Batfish+.}
-
-\item Yahui Li, \me{Han Zhang}\corr, Jilong Wang, Xingang Shi, Xia Yin, Zhiliang Wang,
-Jiankun Hu, Congcong Miao, Jianping Wu. ``Proactively Verifying Quantitative Network
-Policy across Unsafe and Unreliable Environments.'' \venue{IEEE Transactions on
-Information Forensics and Security}, vol.~19, pp.~10099--10113, 2024.
-\insight{Quantitative network verification (QNV) checks quantitative policies such as link
-overload, not only Boolean ones such as reachability, across failures, using a symbolic
-model of converged forwarding; large networks are verified within minutes.}
+\insight{Demonstrates real Denial-of-Wallet attacks on commodity serverless platforms and detects them in 1.86\,s on average, with over 95.75\% accuracy and under 1.1\% overhead.}
 
 \end{publist}
 
+% --------------------------------------------------------------- funding
+\section{Research Funding}
+\begin{itemize}
+  \item \textbf{NSFC General Program} (\cn{国家自然科学基金面上项目}), No.~62572269 ---
+        \emph{Network-Behaviour-Based Anomaly Detection for Distributed Microservice
+        Applications}. \textbf{PI}.
+  \item \textbf{NSFC Youth Program} (\cn{国家自然科学基金青年项目}), No.~62002009 ---
+        \emph{Resource Allocation for Bulk Transfer in Inter-Datacenter WANs}.
+        \textbf{PI}.
+  \item \textbf{NSFC Major Program} (\cn{国家自然科学基金重大项目}), No.~62394322 ---
+        \emph{Key Technologies for Intelligent-Computing Convergence Network
+        Construction and Routing}. \textbf{Sub-project PI}.
+  \item \textbf{NSFC Key Program} (\cn{国家自然科学基金重点项目}), No.~61932011 ---
+        \emph{Blockchain-Based IoT Security}. \textbf{Sub-project PI}.
+  \item \textbf{MIIT Key R\&D Program}, No.~TC220A04A-78 --- \emph{High-Precision
+        BeiDou Automotive-Grade Positioning Chip and Terminal Positioning System}.
+        \textbf{PI}.
+  \item \textbf{MOST National Key R\&D Program} (\cn{国家重点研发计划}), No.~2018YFB1800400
+        --- \emph{Key Technologies for Large-Scale Secure and Trustworthy Addressing
+        and Routing}. Participant.
+  \item \textbf{Industry-funded projects} (all as \textbf{PI}): China Telecom ---
+        large-scale WAN sensing and optimisation; Tencent --- observability for
+        large-scale microservice systems; Sangfor --- application-aware WAN
+        transmission optimisation; NSFOCUS --- key technologies for security-testing
+        facilities.
+\end{itemize}
+
+% ----------------------------------------------------- systems & impact
+\section{Systems \& Real-World Impact}
+\begin{itemize}
+  \item \textbf{China Telecom} --- hybrid link protection in the metropolitan networks has
+        cut construction cost by more than 40\% over five years for 120 million users
+        (2025 China Institute of Communications First Prize; 2026 World Internet Conference
+        Leading Technology Award); line-rate encrypted-traffic detection and WAN sensing
+        run on the backbone.
+  \item \textbf{FITI national testbed} --- resource scheduling and experiment services have
+        kept the testbed running for three years across 40 sites and more than 100 large
+        experiments, alongside configuration verification, programmable-switch intrusion
+        detection and SRv6 diagnosis; the technology is also used by 32 companies
+        including Huawei, and by Tencent.
+  \item \textbf{Certificate situational awareness} --- the first certificate
+        situational-awareness platform in China, which serves the telecom and banking sectors and monitors all central state-owned
+        enterprises and more than 2{,}000 government and critical public institutions,
+        uncovering over a hundred certificate-deployment threats.
+  \item \textbf{CERNET / CERNET2} --- DeepFlow-based observability and routing-anomaly
+        analysis across the China Education and Research Network.
+  \item \textbf{Systems and open source} --- DeepFlow (CNCF Sandbox, 4{,}000+ GitHub
+        stars), DeepTrace, SiteGuard (line-rate intrusion detection), Kuiper (plug-and-play
+        enterprise-cloud network management), AIDC Manager (AIOps for AI data centers,
+        $5\times$ lower MTTR in production GPU clusters),
+        NetVerify (configuration verification), SRmesh (SRv6 probing) and IScan
+        (Internet-wide probing and knowledge base); public datasets: the GlassMiner
+        Looking-Glass corpus and an encrypted-flow intrusion-detection benchmark.
+  \item Together, these technologies serve telecom operators, national defence, the
+        education network and public clouds, reaching \textbf{hundreds of millions of
+        users}.
+\end{itemize}
+
+% --------------------------------------------------------------- patents
+\section{Patents}
+\noindent
+Two portfolios of Chinese invention patents --- \textbf{Network Measurement \& Security}
+(27 entries) and \textbf{AI for Networking} (19 entries) --- about 30 of them as first
+inventor, covering dual-plane feature extraction for encrypted traffic on programmable
+switches, kernel/user-space dual-path distributed request tracing, ACME-based secure
+verification, trusted verification for cross-domain segment routing, telemetry-based OSPF
+anomaly detection and Internet measurement-service mining.
+
+% --------------------------------------------------------------- service
+\section{Academic Service}
+\begin{itemize}
+  \item \textbf{TPC Co-Chair} --- ACM SIGCOMM NGNO Workshop 2025.
+  \item \textbf{Travel Grant Co-Chair} --- ACM APNet 2025.
+  \item \textbf{TPC Member} --- USENIX NSDI 2027 (Spring); USENIX Security 2027;
+        IEEE INFOCOM 2023, 2024, 2026, 2027; ACM CoNEXT 2025, 2026.
+  \item \textbf{Editorial Board} --- \emph{Communication Technology}
+        \cn{《通信技术》}. \textbf{Guest Editor} --- MDPI \emph{Electronics};
+        \emph{IEEE Journal on Selected Areas in Communications} (JSAC).
+  \item \textbf{Reviewer} --- IEEE/ACM Transactions on Networking; IEEE Transactions
+        on Parallel and Distributed Systems; IEEE Transactions on Information
+        Forensics and Security.
+\end{itemize}
+
+% -------------------------------------------------------------- teaching
+\section{Teaching}
+\begin{kvlist}
+  \kvitem{Autumn 2023, 2024}{\textbf{Internet Engineering} --- undergraduate, 32 hours.
+    \note{Routing, traffic engineering, observability, Internet measurement; with labs.}}
+  \kvitem{Autumn 2022--2024}{\textbf{Network Optimization Theory and Methods} ---
+    graduate, 32 hours.}
+  \kvitem{Spring 2022--2025}{\textbf{Network Anomaly Detection} --- graduate, 32 hours.}
+\end{kvlist}
+
+% -------------------------------------------------------------- students
+\section{Students Advised}
+\subsection*{Current (13)}
+{\small\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.1cm}X@{}}
+Kaiyang Zhao & Ph.D., Y5 & SRv6 probing; co-advised with Prof.\ Xia Yin \& Prof.\ Jianping Wu \\
+Yantao Geng & Ph.D., Y4 & DeepTrace lead \\
+Chenyan Gaoyang & Ph.D., Y4 & co-advised with Prof.\ Youjian Zhao \\
+Xuefeng Liu & Ph.D., Y3 & network verification \\
+Zeji Xiao & Ph.D., Y3 & co-advised with Prof.\ Jilong Wang \\
+Boyang Wang & Ph.D., Y2 & co-advised with Prof.\ Xia Yin \\
+Yantu Tong & Ph.D., Y1 & SRv6 / measurement \\
+Zhuo Li & Master, Y3 & encrypted-traffic IDS \\
+Hanyang Lin & Master, Y2 & eBPF observability \\
+Zhiheng Wu & Master, Y2 & distributed tracing \\
+Linqiang Qian & Master, Y1 & programmable data plane \\
+Yao Tong & Master, Y1 & co-advised with Prof.\ Xia Yin \\
+Kexin Peng & Master, Y1 & co-advised with Prof.\ Youjian Zhao \\
+\end{tabularx}\par}
+
+\subsection*{Alumni (6)}
+{\small\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.1cm}X@{}}
+Junxian Shen & Ph.D. & Assistant Professor, South China University of Technology \\
+Heng Yu & Ph.D. & Zhongguancun Laboratory \\
+Yi Qiao & Ph.D. & China Academy of Space Technology \\
+Shangbin Han & Ph.D. & Quan Cheng Laboratory \\
+Zhiyun Tang & Master & Huawei Technologies \\
+Jiarui Li & Master & Alibaba Cloud \\
+\end{tabularx}\par}
+
 % ------------------------------------------------------ full publications
-\section{Publications by Year}
-\note{\me{Bold} = author; \corr{} = corresponding author.}
+\section{Full Publication List}
+% Reference material, set by \referencestyle (one size smaller, so that the
+% selected list stays the visual focus). Scoped here on purpose; it must not
+% depend on a declaration leaking in from the previous section.
+\begingroup\referencestyle
 
 \subsection*{2027}
 \begin{publist}
 \item Kaiyang Zhao, \me{Han Zhang}\corr, Tianpeng Zhang, Yantu Tong, Zeji Xiao,
 Xuefeng Liu, Xia Yin, Jianping Wu. ``Kuiper: Enterprise Cloud Plug-and-Play Network
 Management Platform.'' \venue{USENIX NSDI 2027}. \note{(to appear)}
+\item Yantao Geng, \me{Han Zhang}\corr, Haojun He, Junxian Shen, Yahui Li, Hongbo Li,
+Jilong Wang, Xia Yin. ``NetShield: Efficient and Accurate East-West Container Traffic
+Anomaly Detection Based on Application-Aware Function Graph.'' \venue{USENIX NSDI 2027}.
+\note{(to appear)}
+\item Xuefeng Liu, \me{Han Zhang}\corr, Shize Zhang, Zheyan Zheng, Yong Pan, Junkai Niu,
+Xiong Xiao, Xiuzhen Guo, Tieying Qin, Yahui Li, Xia Yin, Peng Cheng, Biao Lyu. ``Cloud
+Network Data Management with DATACUBE: Enabling Elasticity, Fast Query and Unified
+Storage.'' \venue{USENIX NSDI 2027}. \note{(to appear)}
+\item Yantu Tong, \me{Han Zhang}\corr, Yangchenyan Gao, Yao Tong, Kexin Peng, Kaiyang
+Zhao, Youjian Zhao. ``CRTE: Phase-Aware Traffic Engineering for Cross-Region LLM
+Training.'' \venue{IEEE INFOCOM 2027}. \note{(to appear)}
+\item Kaiyang Zhao, \me{Han Zhang}\corr, Jianping Wu. ``BackupScope: Scalable
+Backup-Path Latency Measurement in SRv6 Networks.'' \venue{IEEE INFOCOM 2027}.
+\note{(to appear)}
 \end{publist}
 
 \subsection*{2026}
@@ -596,189 +650,6 @@ C\&C Traces.'' \venue{IEEE HST 2015}.
 \item Haijun Geng, Xingang Shi, Xia Yin, Zhiliang Wang, \me{Han Zhang}, Jiangyuan Yao.
 ``Let More Nodes Have a Second Choice.'' \venue{IEEE IPCCC 2014}.
 \end{publist}
-
-% --------------------------------------------------------------- funding
-\section{Research Funding}
-\begin{itemize}
-  \item \textbf{NSFC General Program} (\cn{国家自然科学基金面上项目}), No.~62572269 ---
-        \emph{Network-Behaviour-Based Anomaly Detection for Distributed Microservice
-        Applications}. \textbf{PI}.
-  \item \textbf{NSFC Youth Program} (\cn{国家自然科学基金青年项目}), No.~62002009 ---
-        \emph{Resource Allocation for Bulk Transfer in Inter-Datacenter WANs}.
-        \textbf{PI}.
-  \item \textbf{NSFC Major Program} (\cn{国家自然科学基金重大项目}), No.~62394322 ---
-        \emph{Key Technologies for Intelligent-Computing Convergence Network
-        Construction and Routing}. \textbf{Sub-project PI}.
-  \item \textbf{NSFC Key Program} (\cn{国家自然科学基金重点项目}), No.~61932011 ---
-        \emph{Blockchain-Based IoT Security}. \textbf{Sub-project PI}.
-  \item \textbf{MIIT Key R\&D Program}, No.~TC220A04A-78 --- \emph{High-Precision
-        BeiDou Automotive-Grade Positioning Chip and Terminal Positioning System}.
-        \textbf{PI}.
-  \item \textbf{MOST National Key R\&D Program} (\cn{国家重点研发计划}), No.~2018YFB1800400
-        --- \emph{Key Technologies for Large-Scale Secure and Trustworthy Addressing
-        and Routing}. Participant.
-  \item \textbf{Industry-funded projects} (all as \textbf{PI}): China Telecom ---
-        large-scale WAN sensing and optimisation; Tencent --- observability for
-        large-scale microservice systems; Sangfor --- application-aware WAN
-        transmission optimisation; NSFOCUS --- key technologies for security-testing
-        facilities.
-\end{itemize}
-
-% ---------------------------------------------------- systems & artifacts
-\section{Production Systems \& Open-Source Artifacts}
-\begin{itemize}
-  \item \textbf{DeepFlow} --- zero-code eBPF observability for cloud-native and AI
-        infrastructure (Kubernetes, service meshes, serverless platforms, LLM /
-        AI-agent pipelines). \textbf{CNCF Sandbox project}; 4{,}000+ GitHub stars,
-        450+ forks; deployed on tens of thousands of hosts. \note{SIGCOMM'23}
-  \item \textbf{DeepTrace} --- non-intrusive distributed application tracing and fault
-        monitoring for AI data centers and large microservice deployments; $>$95\%
-        accuracy under high concurrency, used in production by dozens of companies.
-        170+ stars. \note{SIGCOMM'25, ICSE'26}
-  \item \textbf{SRmesh Probing Toolkit} --- slice-parallel SRv6 probing achieving
-        $O(1)$-round full-mesh latency maps; validated on the national FITI testbed.
-        \note{ICNP'25, ToN'26}
-  \item \textbf{IScan} --- continuous Internet-wide active and passive probing (IP
-        space, BGP/RPKI routing, CT logs/Web-PKI) assembled into a queryable Internet
-        knowledge base. \note{WWW'25, WWW'26}
-  \item \textbf{Kuiper / AIDC Manager} --- full-stack AIOps platform unifying fault
-        management, security-event response, configuration management and network
-        verification; $5\times$ MTTR reduction in production GPU clusters.
-        \note{NSDI'27, ICNP'25, ToN'26}
-  \item \textbf{SiteGuard / AIDC Protector} --- ingress/egress traffic monitoring and
-        ML-based threat detection for AI data-center perimeters, running on
-        programmable switches (P4/Tofino), DPUs, SmartNICs and eBPF at Tbps-class line
-        rate. \note{SIGCOMM'25, SIGCOMM'26}
-  \item \textbf{NetVerify Suite} --- static verification and simulation for
-        configurations, overlay networks and quantitative policies; applied to FITI and
-        CERNET. \note{TIFS'24, CoNEXT'25, INFOCOM'26}
-  \item \textbf{Public datasets} --- GlassMiner Looking-Glass corpus (WWW'26);
-        labelled encrypted-flow IDS benchmark (SIGCOMM'25/'26, CCS'21, NDSS'23).
-\end{itemize}
-
-% -------------------------------------------------------------- transfer
-\section{Technology Transfer \& National Impact}
-\begin{itemize}
-  \item \textbf{China Telecom metropolitan and backbone networks} --- hybrid link
-        protection in the metropolitan networks: construction cost cut by more than 40\%
-        over five years for 120 million users (2025 China Institute of Communications
-        S\&T Award, First Prize; 2026 World Internet Conference Leading Technology
-        Award); line-rate encrypted-traffic anomaly detection; WAN sensing and
-        optimisation.
-  \item \textbf{FITI (Future Internet Technology Infrastructure)} --- resource scheduling
-        and experiment services that have kept the national testbed running for three
-        years (40 sites, more than 100 large experiments); configuration and overlay
-        verification; programmable-switch IDS and SRv6 diagnosis. The technology is also
-        used by 32 companies including Huawei, and by Tencent.
-  \item \textbf{Certificate situational-awareness platform} --- the first in China;
-        serves the telecom and banking sectors and monitors all central state-owned
-        enterprises and more than 2{,}000 government and critical public institutions,
-        uncovering over a hundred certificate-deployment threats.
-  \item \textbf{CERNET / CERNET2} --- DeepFlow-based observability and routing-anomaly
-        analysis across the China Education and Research Network.
-  \item \textbf{Tencent Cloud} --- observability for large-scale microservice systems;
-        co-designed inter-DC WAN traffic engineering.
-  \item \textbf{Sangfor} (\cn{深信服}) --- application-aware WAN transmission
-        optimisation for enterprise SD-WAN products.
-  \item \textbf{NSFOCUS} (\cn{绿盟科技}) --- key technologies for security-testing
-        facilities and large-scale traffic analysis.
-  \item Cumulatively, the resulting technologies serve telecom operators, national
-        defence, the education network and public clouds, reaching \textbf{hundreds of
-        millions of end users}.
-\end{itemize}
-
-% --------------------------------------------------------------- patents
-\section{Patents}
-\note{Two portfolios of Chinese invention patents --- \textbf{Network Measurement \&
-Security} (27 entries) and \textbf{AI for Networking} (19 entries) --- first inventor on
-the large majority. Selected entries:}
-\begin{itemize}
-  \item Dual-plane feature extraction for high-speed encrypted traffic on programmable
-        switches. (\cn{基于可编程交换机的高速加密流量双平面特征提取技术})
-  \item Encrypted-traffic anomaly detection via frequency-domain enhancement and
-        one-class adaptive learning.
-        (\cn{基于频域增强与单类自适应学习的加密流量异常检测技术})
-  \item Distributed request tracing based on dual-path kernel/user-space protocol
-        feature parsing. (\cn{基于内核态与用户态双路径协议特征解析的分布式请求追踪方法})
-  \item Metadata-driven distributed request tracing with local anomaly awareness.
-        (\cn{基于本地异常感知的元数据驱动型分布式请求追踪方法})
-  \item Two-stage adaptive anomalous-traffic detection for SD-WAN based on AE-DQN.
-        (\cn{面向 SD-WAN 的基于 AE-DQN 的双阶段自适应异常流量检测系统})
-  \item Pre-training data-source auditing for deep-learning malicious-traffic
-        detection. (\cn{深度学习恶意流量检测的预训练数据源审计方法})
-  \item Secure verification method and system based on the ACME protocol.
-        (\cn{基于 ACME 协议的安全验证方法、系统及相关装置})
-  \item Trusted verification for cross-domain segment routing.
-        (\cn{面向跨域分段路由的可信验证方法技术})
-  \item OSPF routing-anomaly detection based on in-band network telemetry.
-        (\cn{基于带内网络遥测的 OSPF 路由异常检测方法技术})
-  \item Perfect routing-tree construction for fast network re-routing.
-        (\cn{一种面向网络快速重路由的完美路由树构建方法})
-  \item Internet measurement-service mining; Internet router geolocation.
-        (\cn{互联网测量服务挖掘方法；互联网路由器地理定位方法})
-  \item SLO-violation diagnosis for cloud platforms.
-        (\cn{服务等级目标违规诊断方法、装置、设备及介质})
-\end{itemize}
-
-% --------------------------------------------------------------- service
-\section{Academic Service}
-\begin{itemize}
-  \item \textbf{TPC Co-Chair} --- ACM SIGCOMM NGNO Workshop 2025.
-  \item \textbf{Travel Grant Co-Chair} --- ACM APNet 2025.
-  \item \textbf{TPC Member} --- USENIX NSDI 2027 (Spring); USENIX Security 2027;
-        IEEE INFOCOM 2023, 2024, 2025, 2027; ACM CoNEXT 2025, 2026;
-        IEEE ICNP 2024, 2025.
-  \item \textbf{Editorial Board} --- \emph{Communication Technology}
-        \cn{《通信技术》}. \textbf{Guest Editor} --- MDPI \emph{Electronics};
-        \emph{IEEE Journal on Selected Areas in Communications} (JSAC).
-  \item \textbf{Reviewer} --- IEEE/ACM Transactions on Networking; IEEE Transactions
-        on Parallel and Distributed Systems; IEEE Transactions on Information
-        Forensics and Security.
-\end{itemize}
-
-% -------------------------------------------------------------- teaching
-\section{Teaching}
-\begin{kvlist}
-  \kvitem{Autumn 2023, 2024}{\textbf{Internet Engineering} --- undergraduate, 32 hours.
-    \note{Routing, traffic engineering, observability, Internet measurement; with labs.}}
-  \kvitem{Autumn 2022--2024}{\textbf{Network Optimization Theory and Methods} ---
-    graduate, 32 hours.}
-  \kvitem{Spring 2022--2025}{\textbf{Network Anomaly Detection} --- graduate, 32 hours.}
-\end{kvlist}
-
-% -------------------------------------------------------------- students
-\section{Students Advised}
-\subsection*{Current (13)}
-\noindent\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.1cm}X@{}}
-Kaiyang Zhao & Ph.D., Y5 & SRv6 probing (ICNP'25, ToN'26); co-advised with Prof.\ Xia Yin \& Prof.\ Jianping Wu \\
-Yantao Geng & Ph.D., Y4 & DeepTrace lead (SIGCOMM'25, ICSE'26) \\
-Chenyan Gaoyang & Ph.D., Y4 & co-advised with Prof.\ Youjian Zhao \\
-Xuefeng Liu & Ph.D., Y3 & network verification \\
-Zeji Xiao & Ph.D., Y3 & co-advised with Prof.\ Jilong Wang \\
-Boyang Wang & Ph.D., Y2 & co-advised with Prof.\ Xia Yin \\
-Yantu Tong & Ph.D., Y1 & SRv6 / measurement \\
-Zhuo Li & Master, Y3 & encrypted-traffic IDS \\
-Hanyang Lin & Master, Y2 & eBPF observability \\
-Zhiheng Wu & Master, Y2 & distributed tracing \\
-Linqiang Qian & Master, Y1 & programmable data plane \\
-Yao Tong & Master, Y1 & co-advised with Prof.\ Xia Yin \\
-Kexin Peng & Master, Y1 & co-advised with Prof.\ Youjian Zhao \\
-\end{tabularx}
-
-\subsection*{Alumni (6)}
-\noindent\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.1cm}X@{}}
-Junxian Shen & Ph.D. & Assistant Professor, South China University of Technology \note{(SIGCOMM'23, '25; ToN'26)} \\
-Heng Yu & Ph.D. & Zhongguancun Laboratory \note{(TPDS'23)} \\
-Yi Qiao & Ph.D. & China Academy of Space Technology \note{(INFOCOM'24; TPDS'22)} \\
-Shangbin Han & Ph.D. & Quan Cheng Laboratory \note{(TIFS'21)} \\
-Zhiyun Tang & Master & Huawei Technologies \\
-Jiarui Li & Master & Alibaba Cloud \\
-\end{tabularx}
-
-\vspace{8pt}
-\noindent\note{Recruiting Ph.D.\ and Master's students for Fall 2027 enrolment;
-systems-programming experience is a strong plus.}
+\endgroup
 
 \end{document}

@@ -20,6 +20,12 @@
 \emergencystretch=1.6em
 \hyphenpenalty=80
 \hbadness=2500
+% Never strand a single line of an entry at the foot or the head of a page.
+% \@clubpenalty must be set too: LaTeX restores \clubpenalty from it after
+% every heading, which would quietly undo the setting below.
+\clubpenalty=10000 \@clubpenalty=\clubpenalty \widowpenalty=10000
+% Venue and system names must never be split across lines ("SIG-COMM").
+\hyphenation{SIGCOMM INFOCOM CoNEXT DeepFlow DeepTrace GlassMiner TraceWeaver}
 
 \definecolor{accent}{HTML}{15396B}
 \definecolor{rule}{HTML}{15396B}
@@ -27,6 +33,20 @@
 \definecolor{chip}{HTML}{EEF2F8}
 
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+% Citations in the research overview, styled as on the homepage: system name in
+% bold italic, system and venue in link blue, linked to the paper's entry on the
+% homepage (each document sets \cvhomepage to its language version). An empty
+% anchor gives the same styling without a link; an empty name gives the venue
+% alone. The tie keeps a system and its venue on one line.
+\definecolor{citeblue}{HTML}{1E4DB7}
+\newcommand{\cvhomepage}{https://netsyscode.github.io/netsyslab/index.html}
+\newcommand{\sysref}[3]{%
+  \begingroup
+  \def\cv@name{#2}\def\cv@anchor{#1}%
+  \def\cv@text{\textcolor{citeblue}{\ifx\cv@name\@empty\else\textbf{\textit{#2}}~\fi#3}}%
+  \ifx\cv@anchor\@empty\cv@text\else\href{\cvhomepage\##1}{\cv@text}\fi
+  \endgroup}
 
 % ---------- section headings ----------
 % No bare \color in the format argument or in vertical mode: it puts a colour
@@ -48,10 +68,29 @@
 % ---------- list environments ----------
 \setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,topsep=2pt,parsep=0pt,label=\textcolor{accent}{\textbullet}}
 \setlist[enumerate]{leftmargin=1.9em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+% Sub-points of a research direction. A dedicated list type, because enumitem
+% counts itemize levels separately from enumerate: inside an enumerate these
+% are level-1 itemize lists, so \setlist[itemize,2] would never apply.
+% Each hangs off a lead sentence ending in a colon; no page break between that
+% sentence and the first point, or the lead is left alone at the foot of a page.
+% \tight at the end of a paragraph asks TeX for one line fewer, which it does
+% only if the interword spacing stays within \tolerance; otherwise nothing
+% changes. Used on overview paragraphs whose last line holds only the tail of a
+% citation list.
+\newcommand{\tight}{\looseness=-1\relax}
+% (The code goes through a macro: an `=' inside a key value is split by the
+% key parser.)
+\newcommand{\gluefirstitem}{\@beginparpenalty=\@M\relax}
+\newlist{subpoints}{itemize}{1}
+\setlist[subpoints]{leftmargin=1.1em,itemsep=1.5pt,topsep=1pt,parsep=0pt,
+  label=\textcolor{accent}{\textbullet},before=\gluefirstitem}
 
 % publication list: newest first, numbering fixed per section
 \newlist{publist}{enumerate}{1}
-\setlist[publist]{leftmargin=2.1em,itemsep=2.5pt,topsep=3pt,parsep=0pt,
+% itemsep goes through a macro so that \referencestyle can change it alone:
+% a second \setlist[publist] would replace every key, including the label.
+\newcommand{\pubitemsep}{2.5pt}
+\setlist[publist]{leftmargin=2.1em,itemsep=\pubitemsep,topsep=3pt,parsep=0pt,
                   label=[\arabic*],labelsep=0.5em}
 
 % ---------- helpers ----------
@@ -60,7 +99,25 @@
 \newcommand{\venue}[1]{\textit{#1}}
 \newcommand{\chipbox}[1]{%
   \colorbox{chip}{\small\vphantom{Ij}#1}}
-\newcommand{\note}[1]{{\color{muted}\small #1}}
+% \textcolor, not a bare \color: when a note opens a paragraph right after a
+% heading, a bare \color puts a whatsit on the vertical list and the page may
+% then break between the heading and its note.
+\newcommand{\note}[1]{\textcolor{muted}{\small #1}}
+% Legend set on the heading line itself, flush right. A legend paragraph placed
+% between a section heading and its first subsection gets stranded with the
+% heading at the bottom of a page, because the break after it is legal.
+\newcommand{\headnote}[1]{\hfill{\normalfont\footnotesize\textcolor{muted}{#1}}}
+% Lead-in paragraph between a section heading and its first subsection. As a
+% plain paragraph it can be left alone with the heading at the bottom of a page,
+% because the break before the next heading is legal. \@afterheading makes the
+% following (titlesec) heading treat it as part of the heading block. titlesec
+% drops the space above a heading that directly follows another heading, so the
+% gap below the lead-in is added here; after the penalty it is not a breakpoint.
+\newcommand{\leadin}[1]{\par\noindent #1\par\nobreak\vspace{4pt}\@afterheading}
+% Keep a short list in one piece (use as itemize option before=\keeptogether).
+% Otherwise a page break can leave its heading with a single entry at the foot
+% of one page, or carry a single entry alone to the top of the next.
+\newcommand{\keeptogether}{\@itempenalty=\@M\relax\interlinepenalty=\@M\relax}
 % Must be \textcolor, not {\color{red}...}: a bare \color at the start of a
 % p-column/parbox emits a whatsit that opens an empty first line, pushing the
 % whole cell down one baseline relative to its row.
@@ -75,22 +132,22 @@
   {\end{list}}
 \newcommand{\kvitem}[2]{\item \makebox[4.6cm][l]{\small\color{muted}#1}\parbox[t]{\dimexpr\linewidth-4.6cm\relax}{#2}}
 
-% Bibliometrics strip. The row must live in its own horizontal box: if the
-% \metric boxes and the \hfill glue share a paragraph with the explanatory
-% note that follows, the glue collapses and the row wraps.
-\newcommand{\metric}[2]{%
-  \begin{minipage}[t]{0.185\linewidth}\centering
-    \textcolor{accent}{\Large\bfseries#1}\\[1pt]\textcolor{muted}{\footnotesize#2}
-  \end{minipage}}
-\newcommand{\metricrow}[1]{%
-  \par\noindent\begin{minipage}{\linewidth}#1\end{minipage}\par}
-
 % highlighted "key insight" block under a selected publication.
 % Set as its own paragraph (not a \\ break) so that \small's \baselineskip
 % applies to every line and the text justifies properly.
+% The \nopagebreak keeps this annotation on the same page as the last line of
+% the entry it belongs to; without it the line gets orphaned at the top of the
+% next page, detached from its publication.
 \newcommand{\insight}[1]{%
-  \par\vspace{1.5pt}\noindent
+  \par\nopagebreak\vspace{1.5pt}\nopagebreak\noindent
   {\small\color{muted}$\hookrightarrow$\ #1\par}}
+
+% Reference material at the end of the CV: one size smaller, with a little
+% give in the space between entries. Entries of two or three lines cannot be
+% split under the club/widow settings above, so without that give each page
+% ends short and the list spills a couple of lines onto an extra page.
+\newcommand{\referencestyle}{\small
+  \renewcommand{\pubitemsep}{2pt plus 1.5pt minus 1pt}}
 
 \pagestyle{fancy}
 \fancyhf{}
